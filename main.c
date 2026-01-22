@@ -34,7 +34,7 @@ int main()
 {
     srand(time(NULL)); //seed rand
     
-    Graph* g = makeGraph(16,2,200,0); if(g==NULL) return 1; //make graph, end with error if malloc failed
+    Graph* g = makeGraph(1000,2,200,0); if(g==NULL) return 1; //make graph, end with error if malloc failed
     //on my machine, it easily handled even 10000 nodes, so feel free to increase the parameter
 
     clock_t t = clock(); //track start time
@@ -171,7 +171,7 @@ bool dijkstra(Graph* g) //dijkstra's algorithm, based off wikipedia's descriptio
         {
             if(visited[i]==false && g->adjecencyMatrix[node][i]!=0) //if unvisited and there is an edge inbetween
             {
-                if(g->distances[i] > g->adjecencyMatrix[node][i]) //if new path is shorter
+                if(g->distances[i] > g->adjecencyMatrix[node][i]+g->distances[node]) //if new path is shorter
                 {
                     g->distances[i] = g->adjecencyMatrix[node][i]; //update distance
                     g->pathContinue[i] = node; //assign path continuation node
